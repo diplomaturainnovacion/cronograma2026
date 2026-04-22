@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cronograma · Diplomatura de Posgrado en Innovación de Prácticas Educativas en el Nivel Inicial · UNCuyo 2026</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --coral: #E8533A;
+      --navy: #1a2744;
+      --navy-light: #243156;
+      --green: #2ECC71;
+      --green-dark: #27ae60;
+      --purple: #8B5CF6;
+      --blue: #3B82F6;
+      --blue-light: #60a5fa;
+      --orange: #F59E0B;
+      --pink: #EC4899;
+      --teal: #14B8A6;
+      --gray-bg: #f8f9fa;
+      --text-dark: #1a2744;
+      --text-muted: #6b7280;
+      --border: #e5e7eb;
+      --white: #ffffff;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Nunito', sans-serif; color: var(--text-dark); background: var(--white); }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      background: rgba(26,39,68,0.97); backdrop-filter: blur(12px);
+      padding: 0 2rem; height: 64px;
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .nav-brand {
+      font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 0.85rem;
+      color: var(--white); text-decoration: none; line-height: 1.2;
+    }
+    .nav-brand span { color: var(--coral); }
+    .nav-links { display: flex; gap: 0.25rem; align-items: center; }
+    .nav-links a {
+      color: rgba(255,255,255,0.75); text-decoration: none;
+      font-size: 0.8rem; font-weight: 600; padding: 0.4rem 0.75rem;
+      border-radius: 6px; transition: all 0.2s;
+    }
+    .nav-links a:hover { color: var(--white); background: rgba(255,255,255,0.08); }
+    .nav-links a.active { color: var(--white); background: rgba(255,255,255,0.12); }
+    .nav-links a.btn-inscripcion {
+      background: var(--coral); color: var(--white);
+      padding: 0.4rem 1rem; border-radius: 20px;
+    }
+    .nav-links a.btn-inscripcion:hover { background: #d44530; }
+
+    /* HERO */
+    .hero {
+      position: relative; min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden; padding-top: 64px;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background-image: url('edificio.jpg');
+      background-size: cover; background-position: center 30%;
+      filter: brightness(0.45) saturate(0.8);
+    }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(160deg, rgba(26,39,68,0.75) 0%, rgba(26,39,68,0.55) 50%, rgba(232,83,58,0.25) 100%);
+    }
+    .hero-content {
+      position: relative; z-index: 2; text-align: center;
+      max-width: 820px; padding: 3rem 2rem;
+    }
+    .hero-badge {
+      display: inline-block; background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.25); border-radius: 30px;
+      padding: 0.4rem 1.2rem; font-size: 0.72rem; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.85);
+      margin-bottom: 1.5rem;
+    }
+    .hero-title {
+      font-family: 'Poppins', sans-serif; font-weight: 800;
+      font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.15;
+      color: var(--white); margin-bottom: 0.75rem;
+    }
+    .hero-title .accent-coral { color: var(--coral); }
+    .hero-title .accent-purple { color: #a78bfa; }
+    .hero-subtitle {
+      font-size: 1rem; color: rgba(255,255,255,0.75);
+      margin-bottom: 2rem; line-height: 1.6;
+    }
+    .hero-pills {
+      display: flex; flex-wrap: wrap; gap: 0.6rem;
+      justify-content: center; margin-bottom: 2.5rem;
+    }
+    .hero-pill {
+      display: flex; align-items: center; gap: 0.4rem;
+      background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 30px; padding: 0.4rem 1rem;
+      font-size: 0.8rem; font-weight: 700; color: var(--white);
+    }
+    .hero-pill .dot { width: 7px; height: 7px; border-radius: 50%; }
+    .dot-coral { background: var(--coral); }
+    .dot-green { background: var(--green); }
+    .dot-blue { background: var(--blue-light); }
+    .dot-purple { background: #a78bfa; }
+    .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--coral); color: var(--white);
+      padding: 0.85rem 2rem; border-radius: 30px;
+      font-weight: 700; font-size: 0.9rem; text-decoration: none;
+      transition: all 0.2s; border: none; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 0.4rem;
+    }
+    .btn-primary:hover { background: #d44530; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(232,83,58,0.4); }
+    .btn-outline {
+      background: transparent; color: var(--white);
+      padding: 0.85rem 2rem; border-radius: 30px;
+      font-weight: 700; font-size: 0.9rem; text-decoration: none;
+      border: 2px solid rgba(255,255,255,0.4); transition: all 0.2s;
+      display: inline-flex; align-items: center; gap: 0.4rem;
+    }
+    .btn-outline:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.7); }
+
+    /* SECTIONS */
+    section { padding: 5rem 0; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
+    .section-label {
+      font-size: 0.7rem; font-weight: 800; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--coral); margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-family: 'Poppins', sans-serif; font-weight: 800;
+      font-size: clamp(1.6rem, 3vw, 2.2rem); color: var(--navy);
+      margin-bottom: 0.75rem; line-height: 1.2;
+    }
+    .section-desc { color: var(--text-muted); font-size: 0.95rem; line-height: 1.7; max-width: 600px; }
+
+    /* VIDEOS */
+    .videos-section { background: var(--navy); }
+    .videos-section .section-label { color: rgba(255,255,255,0.5); }
+    .videos-section .section-title { color: var(--white); }
+    .videos-section .section-desc { color: rgba(255,255,255,0.6); }
+    .videos-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 2.5rem; }
+    .video-card {
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px; overflow: hidden; transition: transform 0.2s;
+    }
+    .video-card:hover { transform: translateY(-4px); }
+    .video-wrapper { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; }
+    .video-wrapper iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
+    .video-info { padding: 1.25rem 1.5rem; }
+    .video-tag {
+      font-size: 0.65rem; font-weight: 800; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--coral); margin-bottom: 0.4rem;
+    }
+    .video-title { font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 0.95rem; color: var(--white); line-height: 1.4; }
+
+    /* DOWNLOAD BANNER */
+    .download-banner {
+      background: linear-gradient(135deg, var(--navy-light), var(--navy));
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px; padding: 1.5rem 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 1.5rem; flex-wrap: wrap; margin-bottom: 2.5rem;
+    }
+    .download-banner-text h3 {
+      font-family: 'Poppins', sans-serif; font-weight: 700;
+      font-size: 1rem; color: var(--white); margin-bottom: 0.25rem;
+    }
+    .download-banner-text p { font-size: 0.82rem; color: rgba(255,255,255,0.6); }
+    .btn-download {
+      background: var(--green); color: var(--white);
+      padding: 0.7rem 1.5rem; border-radius: 30px;
+      font-weight: 700; font-size: 0.85rem; text-decoration: none;
+      white-space: nowrap; transition: all 0.2s;
+      display: inline-flex; align-items: center; gap: 0.4rem;
+    }
+    .btn-download:hover { background: var(--green-dark); transform: translateY(-2px); }
+
+    /* STATS */
+    .stats-bar {
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      background: var(--navy); border-radius: 16px;
+      overflow: hidden; margin-bottom: 3rem;
+    }
+    .stat-item {
+      padding: 1.5rem 1rem; text-align: center;
+      border-right: 1px solid rgba(255,255,255,0.08);
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-num {
+      font-family: 'Poppins', sans-serif; font-weight: 900;
+      font-size: 1.8rem; line-height: 1; margin-bottom: 0.25rem;
+    }
+    .stat-label { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.5); }
+    .stat-coral { color: var(--coral); }
+    .stat-green { color: var(--green); }
+    .stat-blue { color: var(--blue-light); }
+    .stat-purple { color: #a78bfa; }
+    .stat-orange { color: var(--orange); }
+
+    /* FILTERS */
+    .filters {
+      display: flex; flex-wrap: wrap; gap: 0.5rem;
+      margin-bottom: 2.5rem;
+    }
+    .filter-btn {
+      padding: 0.45rem 1.1rem; border-radius: 30px;
+      font-size: 0.78rem; font-weight: 700; cursor: pointer;
+      border: 2px solid var(--border); background: var(--white);
+      color: var(--text-muted); transition: all 0.2s;
+    }
+    .filter-btn:hover { border-color: var(--navy); color: var(--navy); }
+    .filter-btn.active { background: var(--navy); border-color: var(--navy); color: var(--white); }
+    .filter-btn[data-filter="apertura"].active { background: var(--orange); border-color: var(--orange); }
+    .filter-btn[data-filter="modulo1"].active { background: var(--coral); border-color: var(--coral); }
+    .filter-btn[data-filter="modulo2"].active { background: var(--blue); border-color: var(--blue); }
+    .filter-btn[data-filter="modulo3"].active { background: var(--green-dark); border-color: var(--green-dark); }
+    .filter-btn[data-filter="taller"].active { background: var(--purple); border-color: var(--purple); }
+    .filter-btn[data-filter="evaluacion"].active { background: var(--teal); border-color: var(--teal); }
+
+    /* TIMELINE */
+    .timeline { position: relative; }
+    .timeline::before {
+      content: ''; position: absolute; left: 44px; top: 0; bottom: 0;
+      width: 2px; background: linear-gradient(to bottom, var(--coral), var(--blue), var(--green));
+    }
+    .month-group { margin-bottom: 3rem; }
+    .month-header {
+      display: flex; align-items: center; gap: 1.25rem;
+      margin-bottom: 1.25rem; position: relative;
+    }
+    .month-bubble {
+      width: 56px; height: 56px; border-radius: 50%;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      font-family: 'Poppins', sans-serif; font-weight: 900;
+      flex-shrink: 0; position: relative; z-index: 2;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    }
+    .month-bubble .day { font-size: 1.1rem; line-height: 1; color: var(--white); }
+    .month-bubble .mon { font-size: 0.55rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.8); }
+    .month-info h3 { font-family: 'Poppins', sans-serif; font-weight: 800; font-size: 1.1rem; color: var(--navy); }
+    .month-info p { font-size: 0.78rem; color: var(--text-muted); margin-top: 0.1rem; }
+    .month-events { margin-left: 80px; display: flex; flex-direction: column; gap: 1rem; }
+
+    /* EVENT CARD */
+    .event-card {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 14px; overflow: hidden;
+      transition: all 0.2s; cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .event-card:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.1); transform: translateY(-2px); }
+    .event-card-header {
+      padding: 1.1rem 1.4rem;
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem;
+    }
+    .event-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.5rem; }
+    .tag {
+      font-size: 0.62rem; font-weight: 800; letter-spacing: 0.1em;
+      text-transform: uppercase; padding: 0.2rem 0.6rem; border-radius: 20px;
+    }
+    .tag-apertura { background: #fef3c7; color: #92400e; }
+    .tag-modulo1 { background: #fee2e2; color: #991b1b; }
+    .tag-modulo2 { background: #dbeafe; color: #1e40af; }
+    .tag-modulo3 { background: #d1fae5; color: #065f46; }
+    .tag-taller { background: #ede9fe; color: #5b21b6; }
+    .tag-evaluacion { background: #ccfbf1; color: #134e4a; }
+    .tag-presencial { background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; }
+    .tag-virtual { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+    .tag-streaming { background: #f5f3ff; color: #5b21b6; border: 1px solid #ddd6fe; }
+    .event-date-badge {
+      font-size: 0.72rem; font-weight: 700; color: var(--text-muted);
+      white-space: nowrap; flex-shrink: 0; padding-top: 0.2rem;
+    }
+    .event-title {
+      font-family: 'Poppins', sans-serif; font-weight: 700;
+      font-size: 0.95rem; color: var(--navy); margin-bottom: 0.3rem; line-height: 1.3;
+    }
+    .event-desc { font-size: 0.8rem; color: var(--text-muted); line-height: 1.5; }
+    .event-meta {
+      display: flex; flex-wrap: wrap; gap: 1rem;
+      padding: 0.6rem 1.4rem; background: var(--gray-bg);
+      border-top: 1px solid var(--border);
+    }
+    .meta-item {
+      display: flex; align-items: center; gap: 0.35rem;
+      font-size: 0.75rem; color: var(--text-muted); font-weight: 600;
+    }
+    .meta-icon { font-size: 0.85rem; }
+    .event-detail {
+      display: none; padding: 1.1rem 1.4rem;
+      border-top: 1px solid var(--border); background: #fafafa;
+    }
+    .event-detail.open { display: block; }
+    .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .detail-item label {
+      font-size: 0.65rem; font-weight: 800; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--text-muted); display: block; margin-bottom: 0.2rem;
+    }
+    .detail-item p { font-size: 0.82rem; color: var(--navy); font-weight: 600; line-height: 1.4; }
+    .expand-arrow {
+      font-size: 0.7rem; color: var(--text-muted); transition: transform 0.2s;
+      flex-shrink: 0; margin-top: 0.2rem;
+    }
+    .event-card.expanded .expand-arrow { transform: rotate(180deg); }
+
+    /* LEFT BORDER COLORS */
+    .event-card.apertura { border-left: 4px solid var(--orange); }
+    .event-card.modulo1 { border-left: 4px solid var(--coral); }
+    .event-card.modulo2 { border-left: 4px solid var(--blue); }
+    .event-card.modulo3 { border-left: 4px solid var(--green-dark); }
+    .event-card.taller { border-left: 4px solid var(--purple); }
+    .event-card.evaluacion { border-left: 4px solid var(--teal); }
+
+    /* MONTH BUBBLE COLORS */
+    .bubble-coral { background: linear-gradient(135deg, var(--coral), #c0392b); }
+    .bubble-blue { background: linear-gradient(135deg, var(--blue), #1d4ed8); }
+    .bubble-green { background: linear-gradient(135deg, var(--green-dark), #16a34a); }
+    .bubble-purple { background: linear-gradient(135deg, var(--purple), #6d28d9); }
+    .bubble-teal { background: linear-gradient(135deg, var(--teal), #0d9488); }
+    .bubble-navy { background: linear-gradient(135deg, var(--navy), #374151); }
+    .bubble-orange { background: linear-gradient(135deg, var(--orange), #d97706); }
+
+    /* NOTA TUTORÍAS */
+    .nota-card {
+      background: linear-gradient(135deg, #fef9c3, #fef3c7);
+      border: 1px solid #fde68a; border-radius: 14px;
+      padding: 1.25rem 1.5rem; margin-left: 80px; margin-top: 1rem;
+      display: flex; gap: 1rem; align-items: flex-start;
+    }
+    .nota-icon { font-size: 1.4rem; flex-shrink: 0; }
+    .nota-title { font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 0.9rem; color: #92400e; margin-bottom: 0.3rem; }
+    .nota-text { font-size: 0.8rem; color: #78350f; line-height: 1.5; }
+
+    /* CTA */
+    .cta-section { background: var(--navy); }
+    .cta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+    .cta-title { font-family: 'Poppins', sans-serif; font-weight: 800; font-size: 1.8rem; color: var(--white); margin-bottom: 1rem; }
+    .cta-desc { color: rgba(255,255,255,0.7); font-size: 0.9rem; line-height: 1.7; margin-bottom: 1.5rem; }
+    .cta-info { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .cta-info-item { background: rgba(255,255,255,0.06); border-radius: 10px; padding: 1rem; }
+    .cta-info-label { font-size: 0.65rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 0.3rem; }
+    .cta-info-value { font-weight: 700; font-size: 0.9rem; color: var(--white); }
+    .cta-right { text-align: center; }
+    .cta-email {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 10px; padding: 1rem 1.5rem;
+      color: #fbbf24; font-weight: 700; font-size: 0.9rem;
+      text-decoration: none; transition: all 0.2s; margin-top: 1.5rem;
+    }
+    .cta-email:hover { background: rgba(255,255,255,0.12); }
+
+    /* FOOTER */
+    footer {
+      background: #0f1829; padding: 2rem;
+      text-align: center; color: rgba(255,255,255,0.4);
+      font-size: 0.78rem;
+    }
+    footer a { color: rgba(255,255,255,0.6); text-decoration: none; }
+    footer a:hover { color: var(--white); }
+
+    /* HIDDEN */
+    .hidden { display: none !important; }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .videos-grid { grid-template-columns: 1fr; }
+      .stats-bar { grid-template-columns: repeat(3, 1fr); }
+      .timeline::before { left: 28px; }
+      .month-bubble { width: 44px; height: 44px; }
+      .month-bubble .day { font-size: 0.9rem; }
+      .month-events { margin-left: 60px; }
+      .nota-card { margin-left: 60px; }
+      .detail-grid { grid-template-columns: 1fr; }
+      .cta-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-brand">Diplomatura de Posgrado<br><span>Nivel Inicial · UNCuyo 2026</span></a>
+  <div class="nav-links">
+    <a href="https://diplomaturainnovacion.github.io/nivelinicial/">Inicio</a>
+    <a href="https://diplomaturainnovacion.github.io/nivelinicial/#propuesta">Propuesta</a>
+    <a href="https://diplomaturainnovacion.github.io/nivelinicial/#modulos">Módulos</a>
+    <a href="https://diplomaturainnovacion.github.io/nivelinicial/#equipo">Equipo</a>
+    <a href="#cronograma" class="active">Cronograma</a>
+    <a href="https://educacion.uncuyo.edu.ar/estudios/diplomatura/214" target="_blank" class="btn-inscripcion">Inscripción ↗</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Facultad de Educación · Universidad Nacional de Cuyo · 2026</div>
+    <h1 class="hero-title">
+      Cronograma<br>
+      <span class="accent-coral">Diplomatura de Posgrado</span><br>
+      <span class="accent-purple">en Innovación de Prácticas</span><br>
+      Educativas en el Nivel Inicial
+    </h1>
+    <p class="hero-subtitle">Calendario completo de módulos, talleres, fechas, horarios y lugares · Segunda cohorte · Abril–Diciembre 2026</p>
+    <div class="hero-pills">
+      <div class="hero-pill"><span class="dot dot-coral"></span>Inicia 24 de Abril 2026</div>
+      <div class="hero-pill"><span class="dot dot-green"></span>200 horas cátedra</div>
+      <div class="hero-pill"><span class="dot dot-blue"></span>Híbrido · Streaming</div>
+      <div class="hero-pill"><span class="dot dot-purple"></span>3 Módulos · 5 Talleres</div>
+    </div>
+    <div class="hero-btns">
+      <a href="#cronograma" class="btn-primary">Ver cronograma completo ↓</a>
+      <a href="#videos" class="btn-outline">Videos de presentación</a>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEOS -->
+<section class="videos-section" id="videos">
+  <div class="container">
+    <div class="section-label">Presentación</div>
+    <h2 class="section-title" style="color:white">Videos de la Diplomatura</h2>
+    <p class="section-desc">Conocé la propuesta formativa en voz de sus directoras y el equipo docente.</p>
+    <div class="videos-grid">
+      <div class="video-card">
+        <div class="video-wrapper">
+          <iframe src="https://drive.google.com/file/d/1QR6HV-hyO_45lV_ctU6o23ZHXGBV6eTq/preview" allow="autoplay" allowfullscreen></iframe>
+        </div>
+        <div class="video-info">
+          <div class="video-tag">Presentación institucional</div>
+          <div class="video-title">Diplomatura de Posgrado en Innovación de Prácticas Educativas en el Nivel Inicial</div>
+        </div>
+      </div>
+      <div class="video-card">
+        <div class="video-wrapper">
+          <iframe src="https://drive.google.com/file/d/1uwDIruo6zFUh9qXdMXAsrqF6CfSHGk3z/preview" allow="autoplay" allowfullscreen></iframe>
+        </div>
+        <div class="video-info">
+          <div class="video-tag">Propuesta formativa</div>
+          <div class="video-title">Propuesta pedagógica · Segunda cohorte 2026</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CRONOGRAMA -->
+<section id="cronograma" style="background: var(--gray-bg);">
+  <div class="container">
+    <div class="section-label">Calendario académico</div>
+    <h2 class="section-title">Cronograma de Cursado 2026</h2>
+    <p class="section-desc" style="margin-bottom:2rem">Hacé clic en cada evento para ver el detalle completo de contenidos, docentes y lugar. <strong>Viernes:</strong> 18:00–21:00 hs · <strong>Sábados:</strong> 9:00–14:00 hs.</p>
+
+    <!-- DOWNLOAD BANNER -->
+    <div class="download-banner">
+      <div class="download-banner-text">
+        <h3>Cronograma completo oficial</h3>
+        <p>Descargá el documento oficial con el cronograma detallado de cursado 2026</p>
+      </div>
+      <a href="https://docs.google.com/document/d/1NsD_PUbzfVNQhTrAp_Jfs5BJ5Hvlz3uC/edit?usp=sharing&ouid=115306819644942456195&rtpof=true&sd=true" target="_blank" class="btn-download">⬇ Descargar cronograma completo</a>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats-bar">
+      <div class="stat-item"><div class="stat-num stat-coral">3</div><div class="stat-label">Módulos</div></div>
+      <div class="stat-item"><div class="stat-num stat-purple">5</div><div class="stat-label">Talleres</div></div>
+      <div class="stat-item"><div class="stat-num stat-green">200hs</div><div class="stat-label">Carga horaria</div></div>
+      <div class="stat-item"><div class="stat-num stat-blue">Abr–Dic</div><div class="stat-label">Período 2026</div></div>
+      <div class="stat-item"><div class="stat-num stat-orange">Híb.</div><div class="stat-label">Modalidad</div></div>
+    </div>
+
+    <!-- FILTERS -->
+    <div class="filters">
+      <button class="filter-btn active" data-filter="all">Todos</button>
+      <button class="filter-btn" data-filter="apertura">Apertura</button>
+      <button class="filter-btn" data-filter="modulo1">Módulo I</button>
+      <button class="filter-btn" data-filter="modulo2">Módulo II</button>
+      <button class="filter-btn" data-filter="modulo3">Módulo III</button>
+      <button class="filter-btn" data-filter="taller">Talleres</button>
+      <button class="filter-btn" data-filter="evaluacion">Evaluación Final</button>
+    </div>
+
+    <!-- TIMELINE -->
+    <div class="timeline" id="timeline">
+
+      <!-- ABRIL -->
+      <div class="month-group" data-month="abril">
+        <div class="month-header">
+          <div class="month-bubble bubble-coral"><span class="day">ABR</span><span class="mon">2026</span></div>
+          <div class="month-info"><h3>Abril 2026</h3><p>Acto de Apertura · Inicio del Módulo I</p></div>
+        </div>
+        <div class="month-events">
+          <div class="event-card apertura" data-category="apertura">
+            <div class="event-card-header">
+              <div>
+                <div class="event-tags">
+                  <span class="tag tag-apertura">Apertura</span>
+                  <span class="tag tag-streaming">Sincrónico Virtual</span>
+                </div>
+                <div class="event-title">Acto de Apertura · Segunda Cohorte 2026</div>
+                <div class="event-desc">Bienvenida institucional y presentación del equipo docente y la propuesta formativa</div>
+              </div>
+              <div style="display:flex;flex-direction:column;align-items:flex-end;gap:0.3rem">
+                <div class="event-date-badge">Viernes 24 de abril</div>
+                <span class="expand-arrow">▼</span>
+              </div>
+            </div>
+            <div class="event-meta">
+              <span class="meta-item"><span class="meta-icon">🕕</span>18:00 – 19:00 hs</span>
+              <span class="meta-item"><span class="meta-icon">💻</span>Streaming sincrónico virtual</span>
+            </div>
+            <div class="event-detail">
+              <div class="detail-grid">
+                <div class="detail-item"><label>Fecha</label><p>Viernes 24 de abril de 2026</p></div>
+                <div class="detail-item"><label>Horario</label><p>18:00 – 19:00 hs</p></div>
+                <div class="detail-item"><label>Modalidad</label><p>Sincrónico virtual (streaming)</p></div>
+                <div class="detail-item"><label>Equipo</label><p>Lic. Esp. Fanny Llobell · Dr. Marcelo Roberto García · Equipo docente completo</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MAYO -->
+      <div class="month-group" data-month="mayo">
+        <div class="month-header">
+          <div class="month-bubble bubble-blue"><span class="day">MAY</span><span class="mon">2026</span></div>
+          <div class="month-info"><h3>Mayo 2026</h3><p>Módulo I · Taller 1</p></div>
+        </div>
+        <div class="month-events">
+
+          <div class="event-card modulo1" data-category="modulo1">
+            <div class="event-card-header">
+              <div>
+                <div class="event-tags">
+                  <span class="tag tag-modulo1">Módulo I</span>
+                  <span class="tag tag-presencial">Presencial</span>
+                </div>
+                <div class="event-title">Módulo I · Organizaciones Creativas</div>
+                <div class="event-desc">Organización, institución, gestión e innovación educativa · 30 hs cátedra</div>
+              </div>
+              <div style="display:flex;flex-direction:column;align-items:flex-end;gap:0.3rem">
+                <div class="event-date-badge">Viernes 8 y Sábado 9 de mayo</div>
+                <span class="expand-arrow">▼</span>
+              </div>
+            </div>
+            <div class="event-meta">
+              <span class="meta-item"><span class="meta-icon">🕕</span>Viernes 18:00–21:00 hs · Sábado 9:00–14:00 hs</span>
+              <span class="meta-item"><span class="meta-icon">📍</span>Facultad de Educación · UNCuyo · Campus · Aula 11/12</span>
+              <span class="meta-item"><span class="meta-icon">👩‍🏫</span>Lic. Esp. Fanny Llobell · Lic. Esp. Marisa Sánchez</span>
+            </div>
+            <div class="event-detail">
+              <div class="detail-grid">
+                <div class="detail-item"><label>Fechas</label><p>Viernes 8 de mayo (18:00–21:00 hs) · Sábado 9 de mayo (9:00–14:00 hs)</p></div>
+                <div class="detail-item"><label>Modalidad</label><p>Presencial en la sede Campus</p></div>
+                <div class="detail-item"><label>Lugar</label><p>Facultad de Educación · UNCuyo · Parque Gral. San Martín · Aula 11 o 12 (a confirmar)</p></div>
+                <div class="detail-item"><label>Docentes</label><p>Lic. Esp. Fanny Llobell · Lic. Esp. Marisa Sánchez</p></div>
+                <div class="detail-item"><label>Carga horaria</label><p>30 hs cátedra (módulo completo)</p></div>
+                <div class="detail-item"><label>Contenidos</label><p>Organización, institución, gestión e innovación educativa en el Nivel Inicial</p></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="event-card modulo1" data-category="modulo1">
+            <div class="event-card-header">
+              <div>
+                <div class="event-tags">
+                  <span class="tag tag-modulo1">Módulo I</span>
+                  <span class="tag tag-streaming">Sincrónico Virtual</span>
+                </div>
+                <div class="event-title">Módulo I · Continuación y Taller 1</div>
+                <div class="event-desc">Organizaciones Creativas · Cierre del Módulo I · Taller 1: Escenarios de Arte para el Juego en la Infancia</div>
+              </div>
+              <div style="display:flex;flex-direction:column;align-items:flex-end;gap:0.3rem">
+                <div class="event-date-badge">Viernes 29 y Sábado 30 de mayo</div>
+                <span class="expand-arrow">▼</span>
+              </div>
+            </div>
+            <div class="event-meta">
+              <span class="meta-item"><span class="meta-icon">🕕</span>Viernes 18:00–21:00 hs · Sábado 9:00–14:00 hs</span>
+              <span class="meta-item"><span class="meta-icon">💻</span>Sincrónico virtual (viernes) · Presencial (sábado)</span>
+              <span class="meta-item"><span class="meta-icon">👩‍🏫</span>Lic. Esp. Fanny Llobell · Mgtr. Carolina Martínez</span>
+            </div>
+            <div class="event-detail">
+              <div class="detail-grid">
+                <div class="detail-item"><label>Viernes 29 de mayo</label><p>18:00–21:00 hs · Módulo I · Sincrónico virtual</p></div>
+                <div class="detail-item"><label>Sábado 30 de mayo</label><p>9:00–14:00 hs · Taller 1 / Módulo I Cierre · Presencial</p></div>
+                <div class="detail-item"><label>Taller 1</label><p>Escenarios de Arte para el Juego en la Infancia · Arte latinoamericano · Educación artística en el Nivel Inicial · 10 hs</p></div>
+                <div class="detail-item"><label>Docentes</label><p>Lic. Esp. Fanny Llobell · Mgtr. Carolina Martínez</p></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="event-card taller" data-category="taller">
+            <div class="event-card-header">
+              <div>
+                <div class="event-tags">
+                  <span class="tag tag-taller">Taller 1</span>
+                  <span class="tag tag-presencial">Presencial</span>
+                </div>
+                <div class="event-title">Taller 1 · Escenarios de Arte para el Juego en la Infancia</div>
+                <div class="event-desc">Arte latinoamericano · Educación artística en el Nivel Inicial · 10 hs cátedra</div>
+              </div>
+              <div style="display:flex;flex-direction:column;align-items:flex-end;gap:0.3rem">
+                <div class="event-date-badge">Sábado 30 de mayo</div>
+                <span class="expand-arrow">▼</span>
+              </div>
+            </div>
+            <div class="event-meta">
+              <span class="meta-item"><span class="meta-icon">🕘</span>9:00 – 14:00 hs</span>
+              <span class="meta-item"><span class="meta-icon">📍</span>Facultad de Educación · UNCuyo · Campus · Aula 11/12</span>
+              <span class="meta-item"><span class="meta-icon">👩‍🏫</span>Mgtr. Carolina Martínez</span>
+            </div>
+            <div class="event-detail">
+              <div class="detail-grid">
+                <div class="detail-item"><label>Fecha</label><p>Sábado 30 de mayo de 2026</p></div>
+                <div class="detail-item"><label>Horario</label><p>9:00 – 14:00 hs</p></div>
+                <div class="detail-item"><label>Lugar</label><p>Facultad de Educación · UNCuyo · Parque Gral. San Martín · Aula 11 o 12 (a confirmar)</p></div>
+                <div class="detail-item"><label>Docente</label><p>Mgtr. Carolina Martínez · Arte Latinoamericano · Educación Artística</p></div>
+                <div class="detail-item"><label>Carga horaria</label><p>10 hs cátedra</p></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- JUNIO -->
+      <div class="month-group" data-month="junio">
+        <div class="month-header">
+          <div class="month-bubble bubble-green"><span class="day">JUN</span><span class="mon">2026</span></div>
+          <div class="month-info"><h3>Junio 2026</h3><p>Módulo II · Taller 2</p></div>
+        </div>
+        <div class="month-events">
+
+          <div class="event-card modulo2" data-category="modulo2">
+            <div class="event-card-header">
+              <div>
+                <div class="event-tags">
+                  <span class="tag tag-modulo2">Módulo II</span>
+                  <span class="tag tag-presencial">Presencial</span>
+                </div>
+                <div class="event-title">Módulo II · Desarrollo Integral de la Infancia</div>
+                <div class="event-desc">Crecimiento, maduración, neurociencia y desarrollo integral · 30 hs cátedra</div>
+              </div>
+              <div style="display:flex;flex-direction:column;align-items:flex-end;gap:0.3rem">
+                <div class="event-date-badge">Viernes 26 y Sábado 27 de junio</div>
+                <span class="expand-arrow">▼</span>
+              </div>
+            </div>
+            <div class="event-meta">
+              <span class="meta-item"><span class="meta-icon">🕕</span>Viernes 18:00–21:00 hs · Sábado 9:00–14:00 hs</span>
+              <span class="meta-item"><span class="meta-icon">📍</span>Facultad de Educación · UNCuyo · Campus · Aula 11/12</span>
+              <span class="meta-item"><span class="meta-icon">👩‍🏫</span>Médico Lautaro Sinesi · Dr. Marcelo Roberto García</span>
+            </div>
+            <div class="event-detail">
+              <div class="detail-grid">
+                <div class="detail-item"><label>Fechas</label><p>Viernes 26 de junio (18:00–21:00 hs) · Sábado 27 de junio (9:00–14:00 hs)</p></div>
+                <div class="detail-item"><label>Modalidad</label><p>Presencial en la sede Campus · Módulo II y Taller 2</p></div>
+                <div class="detail-item"><label>Lugar</label><p>Facultad de Educación · UNCuyo · Parque Gral. San Martín · Aula 11 o 12 (a confirmar)</p></div>
+                <div class="detail-item"><label>Docentes</label><p>Médico Lautaro Sinesi · Dr. Marcelo Roberto García</p></div>
+                <div class="detail-item"><label>Carga horaria</label><p>30 hs cátedra (módulo completo)</p></div>
+                <div class="detail-item"><label>Contenidos</label><p>Crecimiento, maduración, neurociencia y desarrollo integral en la primera infancia</p></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="event-card taller" data-category="taller">
+            <div class="event-card-header">
+              <div>
+                <div class="event-tags">
+                  <span class="tag tag-taller">Taller 2</span>
+                  <span class="tag tag-presencial">Presencial</span>
+                </div>
+                <div class="event-title">Taller 2 · Desarrollo Infantil</div>
+                <div class="event-desc">Educación Inicial · Psicomotricidad en la primera infancia · 10 hs cátedra</div>
+              </div>
+              <div style="display:flex;flex-direction:column;align-items:flex-end;gap:0.3rem">
+                <div class="event-date-badge">Sábado 27 de junio</div>
+                <span class="expand-arrow">▼</span>
+              </div>
+            </div>
+            <div class="event-meta">
+              <span class="meta-item"><span class="meta-icon">🕘</span>9:00 – 14:00 hs</span>
+              <span class="meta-item"><span class="meta-icon">📍</span>Facultad de Educación · UNCuyo · Campus · Aula 11/12</span>
+              <span class="meta-item"><span class="meta-icon">👩‍🏫</span>Prof. Vanina Calabretto</span>
+            </div>
+            <div class="event-detail">
+              <div class="detail-grid">
+                <div class="detail-item"><label>Fecha</label><p>Sábado 27 de junio de 2026</p></div>
+                <div class="detail-item"><label>Horario</label><p>9:00 – 14:00 hs</p></div>
+                <div class="detail-item"><label>Lugar</label><p>Facultad de Educación · UNCuyo · Parque Gral. San Martín · Aula 11 o 12 (a confirmar)</p></div>
+                <div class="detail-item"><label>Docente</label><p>Prof. Vanina Calabretto · Educación Inicial · Psicomotricidad</p></div>
+                <div class="detail-item"><label>Carga horaria</label><p>10 hs cátedra</p></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- JULIO -->
+      <div class="month-group" data-month="julio">
+        <div class="month-header">
+          <div class="month-bubble bubble-purple"><span class="day">JUL</span><span class="mon">2026</span></div>
+          <div class="month-info"><h3>Julio 2026</h3><p>Talleres 3 y 4</p></div>
+        </div>
+        <div class="month-events">
+
+          <div class="event-card taller" data-category="taller">
+            <div class="event-card-header">
+              <div>
+                <div class="event-tags">
+                  <span class="tag tag-taller">Taller 3</span>
+                  <span class="tag tag-streaming">Sincrónico Virtual</span>
+                </div>
+                <div class="event-title">Taller 3 · Educación Sexual Integral</div>
+                <div class="event-desc">ESI en el Nivel Inicial · Perspectiva de derechos y cuidados · 15 hs cátedra</div>
+              </div>
+              <div style="display:flex;flex-direction:column;align-items:flex-end;gap:0.3rem">
+                <div class="event-date-badge">Viernes 24 y Sábado 25 de julio</div>
+                <span class="expand-arrow">▼</span>
+              </div>
+            </div>
+            <div class="event-meta">
+              <span class="meta-item"><span class="meta-icon">🕕</span>Viernes 18:00–21:00 hs · Sábado 9:00–14:00 hs</span>
+              <span class="meta-item"><span class="meta-icon">💻</span>Sincrónico virtual</span>
+              <span class="meta-item"><span class="meta-icon">👩‍🏫</span>Prof. Antonella Santoni · Prof. Esp. Lourdes Correa · Prof. Antonella Castro</span>
+            </div>
+            <div class="event-detail">
+              <div class="detail-grid">
+                <div class="detail-item"><label>Fechas</label><p>Viernes 24 de julio (18:00–21:00 hs) · Sábado 25 de julio (9:00–14:00 hs)</p></div>
+                <div class="detail-item"><label>Modalidad</label><p>Sincrónico virtual · Taller 3 y 4</p></div>
+                <div class="detail-item"><label>Docentes</label><p>Prof. Antonella Santoni · Prof. Esp. Lourdes Correa · Prof. Antonella Castro</p></div>
+                <div class="detail-item"><label>Carga horaria</label><p>15 hs cátedra</p></div>
+                <div class="detail-item"><label>Contenidos</label><p>ESI en el Nivel Inicial · Perspectiva de derechos, género y cuidados en la primera infancia</p></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- AGOSTO -->
+      <div class="month-group" data-month="agosto">
+        <div class="month-header">
+          <div class="month-bubble bubble-orange"><span class="day">AGO</span><span class="mon">2026</span></div>
+          <div class="month-info"><h3>Agosto 2026</h3><p>Taller 4 · Módulo III</p></div>
+        </div>
+        <div class="month-events">
+
+          <div class="event-card taller" data-category="taller">
+            <div class="event-card-header">
+              <div>
+                <div class="event-tags">
+                  <span class="tag tag-taller">Taller 4</span>
+                  <span class="tag tag-presencial">Presencial</span>
+                </div>
+                <div class="event-title">Taller 4 · Desarrollo del Lenguaje y Alteraciones</div>
+                <div class="event-desc">Lengua, literatura y lingüística aplicada al Nivel Inicial · 20 hs cátedra</div>
+              </div>
+              <div style="display:flex;flex-direction:column;align-items:flex-end;gap:0.3rem">
+                <div class="event-date-badge">Viernes 21 y Sábado 22 de agosto</div>
+                <span class="expand-arrow">▼</span>
+              </div>
+            </div>
+            <div class="event-meta">
+              <span class="meta-item"><span class="meta-icon">🕕</span>Viernes 18:00–21:00 hs · Sábado 9:00–14:00 hs</span>
+              <span class="meta-item"><span class="meta-icon">📍</span>Facultad de Educación · UNCuyo · Campus · Aula 11/12</span>
+              <span class="meta-item"><span class="meta-icon">👩‍🏫</span>Prof. Doctoranda Vanesa Seno · Lic. Esp. Claudia Gantus</span>
+            </div>
+            <div class="event-detail">
+              <div class="detail-grid">
+                <div class="detail-item"><label>Fechas</label><p>Viernes 21 de agosto (18:00–21:00 hs) · Sábado 22 de agosto (9:00–14:00 hs)</p></div>
+                <div class="detail-item"><label>Modalidad</label><p>Presencial en la sede Campus · Taller 4 y Cierre Módulo II / Inicio Módulo III</p></div>
+                <div class="detail-item"><label>Lugar</label><p>Facultad de Educación · UNCuyo · Parque Gral. San Martín · Aula 11 o 12 (a confirmar)</p></div>
+                <div class="detail-item"><label>Docentes</label><p>Prof. Doctoranda Vanesa Seno · Lic. Esp. Claudia Gantus</p></div>
+                <div class="detail-item"><label>Carga horaria</label><p>20 hs cátedra</p></div>
+                <div class="detail-item"><label>Contenidos</label><p>Lengua, literatura y lingüística aplicada al Nivel Inicial · Desarrollo del lenguaje oral y escrito</p></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="event-card modulo3" data-category="modulo3">
+            <div class="event-card-header">
+              <div>
+                <div class="event-tags">
+                  <span class="tag tag-modulo3">Módulo III</span>
+                  <span class="tag tag-presencial">Presencial</span>
+                </div>
+                <div class="event-title">Módulo III · Proyecto Educativo Innovador · Inicio</div>
+                <div class="event-desc">Diseño de proyectos educativos situados e innovadores · Cierre Módulo II · 30 hs cátedra</div>
+              </div>
+              <div style="display:flex;flex-direction:column;align-items:flex-end;gap:0.3rem">
+                <div class="event-date-badge">Sábado 22 de agosto</div>
+                <span class="expand-arrow">▼</span>
+              </div>
+            </div>
+            <div class="event-meta">
+              <span class="meta-item"><span class="meta-icon">🕘</span>9:00 – 14:00 hs</span>
+              <span class="meta-item"><span class="meta-icon">📍</span>Facultad de Educación · UNCuyo · Campus · Aula 11/12</span>
+              <span class="meta-item"><span class="meta-icon">👩‍🏫</span>Lic. Esp. Fanny Llobell · Prof. Lic. Vanina Calabretto</span>
+            </div>
+            <div class="event-detail">
+              <div class="detail-grid">
+                <div class="detail-item"><label>Fecha</label><p>Sábado 22 de agosto de 2026</p></div>
+                <div class="detail-item"><label>Horario</label><p>9:00 – 14:00 hs</p></div>
+                <div class="detail-item"><label>Lugar</label><p>Facultad de Educación · UNCuyo · Parque Gral. San Martín · Aula 11 o 12 (a confirmar)</p></div>
+                <div class="detail-item"><label>Docentes</label><p>Lic. Esp. Fanny Llobell · Prof. Lic. Vanina Calabretto</p></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- SEPTIEMBRE -->
+      <div class="month-group" data-month="septiembre">
+        <div class="month-header">
+          <div class="month-bubble bubble-teal"><span class="day">SEP</span><span class="mon">2026</span></div>
+          <div class="month-info"><h3>Septiembre 2026</h3><p>Módulo III · Taller 5</p></div>
+        </div>
+        <div class="month-events">
+
+          <div class="event-card taller" data-category="taller">
+            <div class="event-card-header">
+              <div>
+                <div class="event-tags">
+                  <span class="tag tag-taller">Taller 5</span>
+                  <span class="tag tag-streaming">Sincrónico Virtual</span>
+                </div>
+                <div class="event-title">Taller 5 · Innovación Pedagógica y Cultura Digital en la Educación Inicial</div>
+                <div class="event-desc">TIC · Entornos virtuales · Tecnología educativa en el Nivel Inicial · 30 hs cátedra</div>
+              </div>
+              <div style="display:flex;flex-direction:column;align-items:flex-end;gap:0.3rem">
+                <div class="event-date-badge">Viernes 25 y Sábado 26 de septiembre</div>
+                <span class="expand-arrow">▼</span>
+              </div>
+            </div>
+            <div class="event-meta">
+              <span class="meta-item"><span class="meta-icon">🕕</span>Viernes 18:00–21:00 hs · Sábado 9:00–14:00 hs</span>
+              <span class="meta-item"><span class="meta-icon">💻</span>Sincrónico virtual · Taller 5 y Módulo III</span>
+              <span class="meta-item"><span class="meta-icon">👩‍🏫</span>Prof. Esp. Mariela Zanichelli · Prof. Esp. Carolina Gómez</span>
+            </div>
+            <div class="event-detail">
+              <div class="detail-grid">
+                <div class="detail-item"><label>Fechas</label><p>Viernes 25 de septiembre (18:00–21:00 hs) · Sábado 26 de septiembre (9:00–14:00 hs)</p></div>
+                <div class="detail-item"><label>Modalidad</label><p>Sincrónico virtual</p></div>
+                <div class="detail-item"><label>Docentes</label><p>Prof. Esp. Mariela Zanichelli · Prof. Esp. Carolina Gómez</p></div>
+                <div class="detail-item"><label>Carga horaria</label><p>30 hs cátedra</p></div>
+                <div class="detail-item"><label>Contenidos</label><p>TIC · Entornos virtuales de aprendizaje · Tecnología educativa en el Nivel Inicial · Cultura digital</p></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="event-card modulo3" data-category="modulo3">
+            <div class="event-card-header">
+              <div>
+                <div class="event-tags">
+                  <span class="tag tag-modulo3">Módulo III</span>
+                  <span class="tag tag-streaming">Sincrónico Virtual</span>
+                </div>
+                <div class="event-title">Módulo III · Proyecto Educativo Innovador · Continuación</div>
+                <div class="event-desc">Diseño de proyectos educativos situados e innovadores</div>
+              </div>
+              <div style="display:flex;flex-direction:column;align-items:flex-end;gap:0.3rem">
+                <div class="event-date-badge">Sábado 26 de septiembre</div>
+                <span class="expand-arrow">▼</span>
+              </div>
+            </div>
+            <div class="event-meta">
+              <span class="meta-item"><span class="meta-icon">🕘</span>9:00 – 14:00 hs</span>
+              <span class="meta-item"><span class="meta-icon">💻</span>Sincrónico virtual</span>
+              <span class="meta-item"><span class="meta-icon">👩‍🏫</span>Lic. Esp. Fanny Llobell · Prof. Lic. Vanina Calabretto</span>
+            </div>
+            <div class="event-detail">
+              <div class="detail-grid">
+                <div class="detail-item"><label>Fecha</label><p>Sábado 26 de septiembre de 2026</p></div>
+                <div class="detail-item"><label>Horario</label><p>9:00 – 14:00 hs</p></div>
+                <div class="detail-item"><label>Modalidad</label><p>Sincrónico virtual</p></div>
+                <div class="detail-item"><label>Docentes</label><p>Lic. Esp. Fanny Llobell · Prof. Lic. Vanina Calabretto</p></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- OCTUBRE -->
+      <div class="month-group" data-month="octubre">
+        <div class="month-header">
+          <div class="month-bubble bubble-coral"><span class="day">OCT</span><span class="mon">2026</span></div>
+          <div class="month-info"><h3>Octubre 2026</h3><p>Módulo III · Taller 5 · Cierre</p></div>
+        </div>
+        <div class="month-events">
+
+          <div class="event-card modulo3" data-category="modulo3">
+            <div class="event-card-header">
+              <div>
+                <div class="event-tags">
+                  <span class="tag tag-modulo3">Módulo III</span>
+                  <span class="tag tag-presencial">Presencial</span>
+                </div>
+                <div class="event-title">Módulo III · Proyecto Educativo Innovador · Cierre</div>
+                <div class="event-desc">Diseño de proyectos educativos situados e innovadores · Taller 5 Cierre</div>
+              </div>
+              <div style="display:flex;flex-direction:column;align-items:flex-end;gap:0.3rem">
+                <div class="event-date-badge">Viernes 23 y Sábado 24 de octubre</div>
+                <span class="expand-arrow">▼</span>
+              </div>
+            </div>
+            <div class="event-meta">
+              <span class="meta-item"><span class="meta-icon">🕕</span>Viernes 18:00–21:00 hs · Sábado 9:00–14:00 hs</span>
+              <span class="meta-item"><span class="meta-icon">📍</span>Facultad de Educación · UNCuyo · Campus · Aula 11/12</span>
+              <span class="meta-item"><span class="meta-icon">👩‍🏫</span>Lic. Esp. Fanny Llobell · Prof. Lic. Vanina Calabretto · Prof. Esp. Mariela Zanichelli</span>
+            </div>
+            <div class="event-detail">
+              <div class="detail-grid">
+                <div class="detail-item"><label>Fechas</label><p>Viernes 23 de octubre (18:00–21:00 hs) · Sábado 24 de octubre (9:00–14:00 hs)</p></div>
+                <div class="detail-item"><label>Modalidad</label><p>Presencial en la sede Campus · Módulo III y Taller 5 Cierre</p></div>
+                <div class="detail-item"><label>Lugar</label><p>Facultad de Educación · UNCuyo · Parque Gral. San Martín · Aula 11 o 12 (a confirmar)</p></div>
+                <div class="detail-item"><label>Docentes</label><p>Lic. Esp. Fanny Llobell · Prof. Lic. Vanina Calabretto · Prof. Esp. Mariela Zanichelli</p></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- NOVIEMBRE -->
+      <div class="month-group" data-month="noviembre">
+        <div class="month-header">
+          <div class="month-bubble bubble-navy"><span class="day">NOV</span><span class="mon">2026</span></div>
+          <div class="month-info"><h3>Noviembre 2026</h3><p>Preparación del Proyecto Educativo Innovador</p></div>
+        </div>
+        <div class="month-events">
+
+          <div class="event-card evaluacion" data-category="evaluacion">
+            <div class="event-card-header">
+              <div>
+                <div class="event-tags">
+                  <span class="tag tag-evaluacion">Evaluación Final</span>
+                  <span class="tag tag-streaming">Sincrónico Virtual</span>
+                </div>
+                <div class="event-title">Preparación del Proyecto Educativo Innovador</div>
+                <div class="event-desc">Elaboración y tutorías del Proyecto Educativo Innovador · 25 hs cátedra</div>
+              </div>
+              <div style="display:flex;flex-direction:column;align-items:flex-end;gap:0.3rem">
+                <div class="event-date-badge">Viernes 27 y Sábado 28 de noviembre</div>
+                <span class="expand-arrow">▼</span>
+              </div>
+            </div>
+            <div class="event-meta">
+              <span class="meta-item"><span class="meta-icon">🕕</span>Viernes 18:00–21:00 hs · Sábado 9:00–14:00 hs</span>
+              <span class="meta-item"><span class="meta-icon">💻</span>Sincrónico virtual</span>
+              <span class="meta-item"><span class="meta-icon">👩‍🏫</span>Comité Académico · Equipo docente</span>
+            </div>
+            <div class="event-detail">
+              <div class="detail-grid">
+                <div class="detail-item"><label>Fechas</label><p>Viernes 27 de noviembre (18:00–21:00 hs) · Sábado 28 de noviembre (9:00–14:00 hs)</p></div>
+                <div class="detail-item"><label>Modalidad</label><p>Sincrónico virtual</p></div>
+                <div class="detail-item"><label>Contenido</label><p>Preparación del Proyecto Educativo Innovador · Tutorías individuales y grupales · Acompañamiento del Comité Académico</p></div>
+                <div class="detail-item"><label>Carga horaria</label><p>25 hs cátedra (evaluación final)</p></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- DICIEMBRE -->
+      <div class="month-group" data-month="diciembre">
+        <div class="month-header">
+          <div class="month-bubble bubble-green"><span class="day">DIC</span><span class="mon">2026</span></div>
+          <div class="month-info"><h3>Diciembre 2026</h3><p>Presentación Final · Acto de Cierre</p></div>
+        </div>
+        <div class="month-events">
+
+          <div class="event-card evaluacion" data-category="evaluacion">
+            <div class="event-card-header">
+              <div>
+                <div class="event-tags">
+                  <span class="tag tag-evaluacion">Evaluación Final</span>
+                  <span class="tag tag-presencial">Presencial</span>
+                </div>
+                <div class="event-title">Presentación de Proyectos Educativos Innovadores · Acto de Cierre</div>
+                <div class="event-desc">Formato póster · Comité Académico · Entrega de certificados</div>
+              </div>
+              <div style="display:flex;flex-direction:column;align-items:flex-end;gap:0.3rem">
+                <div class="event-date-badge">Sábado 19 de diciembre</div>
+                <span class="expand-arrow">▼</span>
+              </div>
+            </div>
+            <div class="event-meta">
+              <span class="meta-item"><span class="meta-icon">🕘</span>9:00 – 14:00 hs</span>
+              <span class="meta-item"><span class="meta-icon">📍</span>Facultad de Educación · UNCuyo · Campus · Aula 11/12</span>
+              <span class="meta-item"><span class="meta-icon">👩‍🏫</span>Comité Académico · Equipo docente completo</span>
+            </div>
+            <div class="event-detail">
+              <div class="detail-grid">
+                <div class="detail-item"><label>Fecha</label><p>Sábado 19 de diciembre de 2026</p></div>
+                <div class="detail-item"><label>Horario</label><p>9:00 – 14:00 hs</p></div>
+                <div class="detail-item"><label>Lugar</label><p>Facultad de Educación · UNCuyo · Parque Gral. San Martín · Aula 11 o 12 (a confirmar)</p></div>
+                <div class="detail-item"><label>Formato</label><p>Presentación en formato póster · Evaluación por Comité Académico · Entrega de certificados</p></div>
+                <div class="detail-item"><label>Docentes</label><p>Comité Académico · Equipo docente completo</p></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- NOTA TUTORÍAS -->
+      <div class="nota-card">
+        <div class="nota-icon">📌</div>
+        <div>
+          <div class="nota-title">Tutorías, recuperaciones y actividades especiales</div>
+          <div class="nota-text">Abril a Diciembre 2026 · Las fechas de tutorías individuales, recuperaciones y actividades especiales se coordinan directamente con la tutora de comunicación. Modalidad sincrónica. <strong>Contacto:</strong> Prof. Antonella Castro · nivelinicialposgrado@fed.uncu.edu.ar</div>
+        </div>
+      </div>
+
+    </div><!-- /timeline -->
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Diplomatura de Posgrado en Innovación de Prácticas Educativas en el Nivel Inicial · Facultad de Educación · UNCuyo · Mendoza · Edición 2026</p>
+  <p style="margin-top:0.5rem"><a href="https://diplomaturainnovacion.github.io/nivelinicial/">Ver micrositio completo</a> · <a href="mailto:nivelinicialposgrado@fed.uncu.edu.ar">nivelinicialposgrado@fed.uncu.edu.ar</a></p>
+</footer>
+
+<script>
+  // FILTER
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const eventCards = document.querySelectorAll('.event-card');
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      eventCards.forEach(card => {
+        if (filter === 'all' || card.dataset.category === filter) {
+          card.style.display = '';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+      // Show/hide month groups with no visible cards
+      document.querySelectorAll('.month-group').forEach(group => {
+        const visible = group.querySelectorAll('.event-card:not([style*="display: none"])');
+        group.style.display = visible.length > 0 ? '' : 'none';
+      });
+    });
+  });
+
+  // EXPAND
+  eventCards.forEach(card => {
+    card.addEventListener('click', () => {
+      const detail = card.querySelector('.event-detail');
+      card.classList.toggle('expanded');
+      detail.classList.toggle('open');
+    });
+  });
+</script>
+
+</body>
+</html>
